@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 import "@coinbase/onchainkit/styles.css";
 import "@rainbow-me/rainbowkit/styles.css";
-import dynamic from "next/dynamic";
+import OnchainProviders from "@/components/onchainkit/onchain-providers-client";
 import NProgressBar from "@/components/ui/nprogress-bar";
 import Navbar from "@/components/layout/navbar";
 import { AuroraBackground } from "@/components/ui/aurora-background";
@@ -27,13 +27,6 @@ export const metadata: Metadata = {
       "https://github.com/usecube/.github/blob/main/assets/png/cube-banner.png?raw=true",
   },
 };
-
-const OnchainProviders = dynamic(
-  () => import("@/components/onchainkit/onchain-providers"),
-  {
-    ssr: false,
-  }
-);
 
 export default function RootLayout({
   children,
